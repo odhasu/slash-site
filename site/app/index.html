@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-hashes' 'sha256-5TmCSWsRHHKtNC4AgS23KS5Z9SBqma0xikI6H6iJ1/Y='; img-src 'self' data: https://app.hyperliquid.xyz; font-src 'self'; connect-src 'self' https://api.relay.link https://rpc.elysium.kinetiq.xyz https://rpc.montramarkets.xyz https://api.femtos.xyz https://api.hyperliquid.xyz wss://api.hyperliquid.xyz https://api.drand.sh https://drand.cloudflare.com; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#0A0A0B">
+<title>Slash</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Slash">
+<meta property="og:title" content="Slash">
+<meta property="og:description" content="Your wallet is public. Your next buy isn't.">
+<meta name="twitter:card" content="summary">
+<meta name="description" content="Your private balance on Elysium.">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=slash">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png?v=slash">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png?v=slash">
+<link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/icon.png?v=slash">
+<link rel="preload" href="../landing/fonts/Geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../landing/fonts/GeistMono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/brand/tokens.css?v=slash">
+<link rel="stylesheet" href="css/app.css?v=slash-ticker">
+<link rel="stylesheet" href="css/terminal.css">
+<link rel="stylesheet" href="css/desk.css">
+<link rel="stylesheet" href="css/launchpad.css">
+</head>
+<body>
+<a class="skip" href="#actions">Skip to actions</a>
+
+<header class="bar">
+  <a class="brand" href="/?intro" target="_top" aria-label="Slash home">
+    <img class="brand__logo" src="/brand/logo.svg?v=slash" width="20" height="20" alt="">
+    <span class="brand__word">slash</span>
+  </a>
+  <div class="bar__r">
+    <a class="hlink" id="tradeLink" href="#trade">Trade</a>
+    <a class="hlink" id="lpLink" href="#launches" data-feature="launchpad" hidden>Launches</a>
+    <span class="net">Elysium</span>
+    <a class="btn btn--ghost full" id="full" href="./" target="_top" hidden>Open app<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+    <div class="anchor">
+      <button type="button" class="btn btn--ghost wallet" id="wallet" aria-haspopup="menu" aria-expanded="false">Connect</button>
+    </div>
+  </div>
+</header>
+
+<main class="col" id="main">
+  <div class="col__main">
+    <section class="bal" aria-labelledby="balLabel">
+      <div class="field-bg" id="fieldBg" aria-hidden="true"></div>
+      <div class="bal__top">
+        <h1 class="label" id="balLabel">Private balance</h1>
+        <button type="button" class="icon-btn" id="veil" aria-pressed="false" aria-label="Hide amounts"></button>
+      </div>
+      <div class="bal__figw">
+        <div class="bal__fig" id="balFig" aria-live="off">$0.00</div>
+        <span class="scan" aria-hidden="true"></span>
+      </div>
+      <div class="bal__meta">
+        <p class="yield" id="yield"><span class="yield__apy"></span><span class="yield__day amt" id="earned"></span></p>
+        <div class="anon" id="anon" data-level="good" role="status" aria-live="polite" hidden>
+          <span class="anon__l">Anonymity</span>
+          <span class="anon__bar" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="anon__v" id="anonV">Good</span>
+        </div>
+      </div>
+      <ul class="holdings" id="holdings" aria-label="Tokens in your private balance"></ul>
+      <div class="bal-empty" id="balEmpty" hidden>
+        <span class="empty-ic"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg></span>
+        <span class="empty-l">Nothing here yet. Deposit below, or share your address to get paid.</span>
+        <span class="empty-a"><button type="button" class="btn btn--ghost btn--sm" id="addMoney" hidden>Add money</button><button type="button" class="btn btn--ghost btn--sm" id="receive">Receive</button></span>
+      </div>
+    </section>
+
+    <section class="act" id="actions" aria-label="Actions">
+      <div class="tabs" role="tablist" aria-label="Action" id="tabs">
+        <button type="button" role="tab" class="tab" id="tab-deposit" data-tab="deposit" aria-controls="panel"><svg class="tab__ic" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5v8.5M6.5 8.5 10 12l3.5-3.5"/><path d="M3.5 12.5v2a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-2"/></svg><span class="tab__l">Deposit</span></button>
+        <button type="button" role="tab" class="tab" id="tab-send" data-tab="send" aria-controls="panel"><svg class="tab__ic" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 14.5l9-9M7.5 5.5h7v7"/></svg><span class="tab__l">Send</span></button>
+        <button type="button" role="tab" class="tab" id="tab-swap" data-tab="swap" aria-controls="panel"><svg class="tab__ic" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h11.5M12.5 4l3 3-3 3"/><path d="M16 13H4.5M7.5 10l-3 3 3 3"/></svg><span class="tab__l">Swap</span></button>
+        <button type="button" role="tab" class="tab" id="tab-buy" data-tab="buy" aria-controls="panel"><svg class="tab__ic" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 7.5h11l-.9 8a1.5 1.5 0 0 1-1.5 1.3H6.9a1.5 1.5 0 0 1-1.5-1.3l-.9-8Z"/><path d="M7.5 7.5V6a2.5 2.5 0 0 1 5 0v1.5"/></svg><span class="tab__l">Buy</span></button>
+        <button type="button" role="tab" class="tab" id="tab-trade" data-tab="trade" aria-controls="panel"><svg class="tab__ic" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5v13M14 3.5v13"/><rect x="4" y="6.5" width="4" height="6" rx="1"/><rect x="12" y="8.5" width="4" height="4.5" rx="1"/></svg><span class="tab__l">Trade</span></button>
+        <button type="button" role="tab" class="tab" id="tab-withdraw" data-tab="withdraw" aria-controls="panel"><svg class="tab__ic" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 12V3.5M6.5 7 10 3.5 13.5 7"/><path d="M3.5 12.5v2a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-2"/></svg><span class="tab__l">Withdraw</span></button>
+        <button type="button" role="tab" class="tab" id="tab-lock" data-tab="lock" aria-controls="panel"><svg class="tab__ic" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="9" width="11" height="8" rx="1.5"/><path d="M7 9V6.5a3 3 0 0 1 6 0V9"/><path d="M10 12.2v1.6"/></svg><span class="tab__l">Lock</span></button>
+      </div>
+      <div class="panel" id="panel" role="tabpanel" data-morph></div>
+    </section>
+
+    <section class="desk" id="desk" aria-label="Private trading" hidden></section>
+  </div>
+
+  <aside class="col__side" aria-label="What the public sees, accounts, locks and history">
+    <section class="sees" id="sees" aria-labelledby="seesH">
+      <div class="sees__h">
+        <h2 id="seesH">What the public sees</h2>
+        <span class="badge"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg><span>Private</span></span>
+      </div>
+      <dl class="sees__list" id="seesList"></dl>
+    </section>
+
+    <section class="sees pc" id="pc" aria-labelledby="pcH" hidden>
+      <div class="sees__h">
+        <h2 id="pcH">Privacy check</h2>
+        <div class="anon" id="pcGrade" data-level="good"><span class="anon__bar" aria-hidden="true"><i></i><i></i><i></i></span><span class="anon__v" id="pcV">Good</span></div>
+      </div>
+      <ul class="pc__list" id="pcList"></ul>
+    </section>
+
+    <section class="accts" aria-labelledby="acctsH">
+      <div class="sec-h">
+        <h2 id="acctsH">Slash accounts</h2>
+        <span class="sec-h__n" id="acctsN"></span>
+      </div>
+      <ul class="list" id="accts"></ul>
+    </section>
+
+    <section class="locks" aria-labelledby="locksH">
+      <div class="sec-h">
+        <h2 id="locksH">My locks</h2>
+        <span class="sec-h__n" id="locksN"></span>
+      </div>
+      <ul class="list" id="locks"></ul>
+    </section>
+
+    <section class="locks" id="stakesSec" aria-labelledby="stakesH" hidden>
+      <div class="sec-h">
+        <h2 id="stakesH">My stakes</h2>
+        <span class="sec-h__n" id="stakesN"></span>
+      </div>
+      <ul class="list" id="stakes"></ul>
+    </section>
+
+    <section class="plans" id="plansSec" aria-labelledby="plansH" hidden>
+      <div class="sec-h">
+        <h2 id="plansH">My plans</h2>
+        <span class="sec-h__n" id="plansN"></span>
+      </div>
+      <p class="plans__note" id="plansNote">Plans run while this tab stays open.</p>
+      <ul class="list" id="plans"></ul>
+    </section>
+
+    <section class="live" id="poolSec" aria-labelledby="poolH" hidden>
+      <div class="sec-h">
+        <h2 id="poolH">Pool</h2>
+        <span class="sec-h__n">Public numbers</span>
+      </div>
+      <div class="list live__box">
+        <dl class="live__stats">
+          <div><dt>Next batch in</dt><dd class="mono" data-batch></dd></div>
+          <div><dt>Pool size</dt><dd id="poolTvl">Soon</dd></div>
+          <div><dt>Slash accounts</dt><dd class="num" id="poolAccts">Soon</dd></div>
+          <div><dt>Deposits</dt><dd class="num" id="poolDeps">Soon</dd></div>
+        </dl>
+        <div class="live__szw" id="poolSizesW" hidden>
+          <p class="live__k">Deposits per size</p>
+          <ul class="live__szs" id="poolSizes"></ul>
+          <p class="live__hint">The more deposits of one size, the harder each one is to tell apart.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="hist">
+      <button type="button" class="disclosure" id="histBtn" aria-expanded="false" aria-controls="hist">
+        <span class="disclosure__t">History</span>
+        <span class="sec-h__n" id="histN"></span>
+        <span class="disclosure__c" aria-hidden="true"></span>
+      </button>
+      <div class="hist__body" id="hist" hidden><ul class="list" id="histList"></ul></div>
+    </section>
+  </aside>
+</main>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script src="/launch.js?v=slash-ticker"></script>
+<script src="js/net.js"></script>
+<script type="module" src="js/app.js?v=slash-ticker"></script>
+<script type="module" src="js/pwa.js?v=slash"></script>
+</body>
+</html>

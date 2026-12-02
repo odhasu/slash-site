@@ -1,0 +1,11 @@
+:root{
+  --ink:#0A0A0B; --ink-2:#121214; --line:#222226;
+  --bone:#EDEAE3; --ash:#8A8780; --uv:#8FC8FF;
+  --book-up:#3E8F6A; --book-down:#A9483F;
+  --font:"Geist",system-ui,sans-serif; --mono:"Geist Mono",ui-monospace,monospace;
+  --ease-glide:cubic-bezier(.2,.8,.2,1); --ease-pop:cubic-bezier(.3,1.6,.5,1);
+}
+html,body{background:var(--ink);color:var(--bone);font-family:var(--font);overflow-x:clip}
+
+.brand__logo { display: block; flex: none; }
+.brand__word { font-size: 22px; font-weight: 550; line-height: 1; letter-spacing: -.03em; }

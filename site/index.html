@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0A0A0B">
+<title>Slash</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Slash">
+<meta property="og:title" content="Slash">
+<meta property="og:description" content="Your wallet is public. Your next buy isn't.">
+<meta name="twitter:card" content="summary">
+<meta name="description" content="Your wallet is public. Your next buy isn't.">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=slash">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png?v=slash">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png?v=slash">
+<link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/icon.png?v=slash">
+<script src="/launch.js?v=slash-ticker" data-back="1"></script>
+<link rel="preload" href="fonts/Geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/brand/tokens.css?v=slash">
+<link rel="stylesheet" href="css/c.css?v=slash">
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<canvas id="words" aria-hidden="true"></canvas>
+
+<header class="bar" id="bar">
+  <div class="bar__in" id="barIn">
+    <span class="bar__glass" data-lg data-lg-scale="-16" data-lg-blur="1.5" aria-hidden="true"></span>
+    <a class="brand" href="/" aria-label="Slash home">
+      <img class="brand__logo" src="/brand/logo.svg?v=slash" width="20" height="20" alt="">
+      <span class="brand__word">slash</span>
+    </a>
+    <nav class="bar__nav" aria-label="Primary">
+      <a class="bar__link bar__link--wide" href="/app/#trade">Trade</a>
+      <a class="btn btn--accent btn--bar" href="/app/">Open app</a>
+    </nav>
+  </div>
+</header>
+
+<main class="story" id="story">
+  <section class="hero" id="hero">
+    <h1 class="hero__t">
+      <span class="hero__l1">Your wallet is public.</span>
+      <span class="hero__l2">Your next buy isn't.</span>
+    </h1>
+    <p class="hero__sub"><span>Buy any launchpad token from a private balance.</span><span>The trade is public. It has no owner.</span></p>
+    <a class="btn btn--accent hero__cta" href="/app/">Open app</a>
+  </section>
+
+  <section class="journey" id="journey" aria-label="How it works">
+    <ul class="sr thesis">
+      <li>Your buys.</li><li>Your size.</li><li>Your liquidation.</li><li>Your name.</li>
+    </ul>
+
+    <div class="bt bt--buy" id="btBuy">
+      <h2 class="bt__h"><span class="ln">Buy any launchpad token.</span><span class="ln ln--dim">Nobody sees who bought.</span></h2>
+      <div class="tape" role="table" aria-label="Latest trades on a launchpad token">
+        <p class="tape__r tape__r--h" role="row"><span role="columnheader">Trade</span><span role="columnheader">Size</span><span role="columnheader">Wallet</span></p>
+        <p class="tape__r" role="row"><span role="cell">Buy</span><span role="cell">2.10 HYPE</span><span role="cell">0x7a3e…9c12</span></p>
+        <p class="tape__r" role="row"><span role="cell">Sell</span><span role="cell">0.84 HYPE</span><span role="cell">0x12bf…0e47</span></p>
+        <p class="tape__r tape__r--you" role="row"><span role="cell">Buy</span><span role="cell">25.00 HYPE</span><span role="cell" class="tape__who" aria-label="Never shows">Never shows</span></p>
+        <p class="tape__r" role="row"><span role="cell">Buy</span><span role="cell">0.40 HYPE</span><span role="cell">0xc90d…5a1f</span></p>
+      </div>
+      <p class="tape__land">Lands in your private balance.</p>
+    </div>
+
+    <div class="bt bt--fresh" id="btFresh">
+      <h2 class="bt__h">
+        <span class="ln">One click.</span>
+        <span class="ln">A fresh account.</span>
+        <span class="ln ln--dim">No link to your wallet.</span>
+      </h2>
+    </div>
+
+    <div class="bt bt--ribbon" id="btRibbon">
+      <p class="ribbon"><span class="rw">Deposit.</span><span class="rw">Buy.</span><span class="rw">Trade.</span><span class="rw">Return.</span></p>
+      <p class="ribbon__meta">Launchpad tokens. Elysium swaps. Crypto and stock perps.</p>
+    </div>
+
+    <div class="bt bt--flip" id="btFlip">
+      <div class="flip">
+        <p class="flip__lab"><span class="fl fl--s">What they see</span><span class="fl fl--c">What they don't</span></p>
+        <p class="flip__row"><span class="fs">A launchpad buy</span><span class="fc">Who bought</span></p>
+        <p class="flip__row"><span class="fs">A swap on Elysium</span><span class="fc">Whose wallet</span></p>
+        <p class="flip__row"><span class="fs">A perps trade</span><span class="fc">Who made it</span></p>
+        <p class="flip__row"><span class="fs">Money moving</span><span class="fc">Where it came from</span></p>
+      </div>
+    </div>
+
+    <div class="bt bt--edge" id="btEdge">
+      <h2 class="bt__h"><span class="ln">Nobody copies your buys.</span><span class="ln">Nobody buys before you.</span></h2>
+      <p class="bt__note"><span>Ascend, Montra, ElysPump, Boxa, Kleos, eleos, Mesa, Volta, Nectar, ElysianPad, LaunchCraft, Obol.</span><span>Paste any token address. 0.3% fee.</span></p>
+    </div>
+    <div class="bt bt--water" id="btWater">
+      <p class="wl__lab">What the public sees</p>
+      <dl class="wl"><div><dt>Who bought</dt><dd>Never shows</dd></div><div><dt>Your amount</dt><dd aria-label="Hidden">&bull;&bull;&bull;&bull;&bull;&bull;</dd></div><div><dt>The trade</dt><dd>Public, no owner</dd></div><div><dt>Lands in</dt><dd>Private balance</dd></div></dl>
+      <p class="wl__lab wl__lab--c">Only you</p>
+      <dl class="wl wl--c"><div><dt>Owner</dt><dd>You</dd></div><div><dt>Paid</dt><dd>25 HYPE</dd></div><div><dt>Received</dt><dd>1.9M tokens</dd></div></dl>
+    </div>
+    <div class="bt bt--under" id="btUnder">
+      <p class="under"><span class="under__up">Go under.</span><span class="under__dn" aria-hidden="true">Go under.</span></p>
+    </div>
+  </section>
+</main>
+
+<div class="app" id="app">
+  <iframe id="appframe" data-src="/app/?tab=deposit" title="Slash app" tabindex="-1"></iframe>
+</div>
+<canvas id="fluid" aria-hidden="true"></canvas>
+
+<footer class="foot" id="foot">
+  <div class="foot__in">
+    <span class="foot__glass" data-lg data-lg-scale="-18" data-lg-blur="1.5" aria-hidden="true"></span>
+    <span class="foot__t">Slash, the private layer of Elysium</span>
+    <nav class="foot__nav" aria-label="Footer"><a href="/app/">App</a></nav>
+  </div>
+</footer>
+
+<div class="still" id="still" aria-hidden="true">
+  <img src="/brand/logo.svg?v=slash" alt="">
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="wob" x="-2%" y="-2%" width="104%" height="104%" color-interpolation-filters="sRGB">
+    <feTurbulence id="wobT" type="fractalNoise" baseFrequency="0.006 0.011" numOctaves="2" seed="3" result="n"/>
+    <feDisplacementMap id="wobD" in="SourceGraphic" in2="n" scale="0" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <filter id="rip" x="-4%" y="-10%" width="108%" height="120%" color-interpolation-filters="sRGB">
+    <feTurbulence id="ripT" type="fractalNoise" baseFrequency="0.003 0.055" numOctaves="1" seed="5" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <filter id="hb" x="-30%" y="-5%" width="160%" height="110%" color-interpolation-filters="sRGB">
+    <feGaussianBlur id="hbB" stdDeviation="0 0"/>
+  </filter>
+</svg>
+
+<script src="js/glass.js"></script>
+<script type="module" src="js/main.min.js?v=slash"></script>
+</body>
+</html>
