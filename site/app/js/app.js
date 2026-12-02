@@ -91,7 +91,7 @@ let opening = 0; // number of the Slash account being opened
 
 // HYPE and kHYPE always show their own logo, set on a round disc.
 const discMark = (s) => mark(s).replace('mark--img', `mark--img mark--disc mark--${s.toLowerCase()}`);
-const slashMark = () => '<span class="mark mark--slash" aria-hidden="true"><img src="/brand/logo.svg?v=slash" width="13" height="13" alt=""></span>';
+const slashMark = () => '<span class="mark mark--slash" aria-hidden="true"><img src="/brand/logo.svg?v=mark" width="13" height="13" alt=""></span>';
 // ---------- balance ----------
 const figEl = $('#balFig');
 // One span per character so the veil can redact digit by digit.
